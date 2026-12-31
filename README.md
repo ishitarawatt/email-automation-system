@@ -11,6 +11,7 @@
 - 🧩 Personalises each message per recipient
 - 🔐 Secure SMTP authentication
 - 🧾 Logs every send
+- ⏱️ Waits a second between emails
 - 🛡️ Error handling so one bad address doesn't stop the batch
 
 ## Project structure
@@ -19,8 +20,7 @@
 email-automation-system/
 ├── email_sender.py    # main script
 ├── config.py          # SMTP settings
-├── contacts.csv       # recipient list
-└── requirements.txt
+└── contacts.csv       # recipient list
 ```
 
 ## Setup
@@ -28,8 +28,9 @@ email-automation-system/
 ```bash
 git clone https://github.com/ishitarawatt/email-automation-system.git
 cd email-automation-system
-pip install -r requirements.txt
 ```
+
+Nothing to install: it uses only Python's standard library.
 
 1. Put your SMTP details in `config.py`. Use an **app password**, never your real password, and don't commit it.
 2. Fill in `contacts.csv` with your recipients.

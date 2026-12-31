@@ -1,7 +1,10 @@
 import smtplib
 import csv
+import time
 from email.message import EmailMessage
 from config import EMAIL, PASSWORD, SMTP_SERVER, SMTP_PORT
+
+SECONDS_BETWEEN_EMAILS = 1  # stay under the provider's sending limits
 
 def send_emails():
     with open("contacts.csv", newline="") as file:
@@ -28,6 +31,8 @@ def send_emails():
             except Exception as e:
                 with open("email_log.txt", "a") as log:
                     log.write(f"Failed {row['email']} - {e}\n")
+
+            time.sleep(SECONDS_BETWEEN_EMAILS)
 
         server.quit()
 
